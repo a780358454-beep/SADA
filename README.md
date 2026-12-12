@@ -1,11 +1,31 @@
-<div align="center">
+# SADA-AI (صدى الذكي)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+المساعد الشخصي الصوتي الهجين ثنائي اللغة (العربية / الإنجليزية) — يجمع بين المحادثة الفورية، قاعدة المعرفة المصنفة حسب المواضيع (RAG الهجين)، البحث عبر الإنترنت، إدارة المهام، والأمان البيومتري.
 
-  <h1>Built with AI Studio</h2>
+## هيكلة المستودع
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **`/web-simulator`**: نسخة الويب التفاعلية الكاملة (React + Vite + Express + `pdfjs-dist` + `mammoth` + Google Search Grounding + لوحة التشخيص والأداء).
+- **`/android-app`**: مشروع Android الأصلي بلغة **Kotlin** و**Jetpack Compose** مع:
+  - محرك استخراج نصوص PDF وصفحاتها (`PdfExtractor.kt`)
+  - قاعدة بيانات SQLite FTS5 ومواضيع المعرفة وتعدد المحادثات وسجل التشخيص (`SadaDatabase.kt`)
+  - محرك التوجيه الرباعي الصارم ومحرك الأوامر السريعة (`OrchestratorEngine.kt`, `ToolRouter.kt`)
+  - بوابة الأمان البيومتري وبصمة المالك (`BiometricGate.kt`)
+  - التعرف والنطق الصوتي العربي (`VoiceEngine.kt`)
+- **`/.github/workflows/build-apk.yml`**: مسار GitHub Actions لبناء `app-debug.apk` تلقائياً عند الدفع إلى `main`.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## تشغيل نسخة الويب محلياً
 
-</div>
+```bash
+cd web-simulator
+npm install
+npm run dev
+```
+
+## بناء تطبيق Android
+
+يتم البناء تلقائياً عبر GitHub Actions (`Build SADA Android APK`) ويمكن تحميل ملف `sada-ai-debug-apk` من تبويب **Actions**، أو محلياً داخل `android-app`:
+
+```bash
+cd android-app
+gradle assembleDebug
+```

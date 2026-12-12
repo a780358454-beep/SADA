@@ -1,0 +1,3 @@
+-keep class com.sada.ai.model.** { *; }
+-dontwarn com.google.mediapipe.**
+-dontwarn com.k2fsa.sherpa.**

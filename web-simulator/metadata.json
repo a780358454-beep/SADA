@@ -1,0 +1,6 @@
+{
+  "name": "صدى AI — المساعد الشخصي الذكي الهجين",
+  "description": "مساعد شخصي صوتي ذكي ثنائي اللغة يعمل محلياً وعبر الإنترنت مع بصمة الصوت وقاعدة المعرفة المتجهية ومركز المهارات والتحكم الذكي بالتطبيقات.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
